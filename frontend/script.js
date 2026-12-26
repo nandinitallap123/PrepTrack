@@ -781,8 +781,322 @@ if (checklistContainer) {
 
     updateChecklistProgress();
 }
+// Get today's date
+
+const dashboardToday = new Date();
+
+// Find Monday of the current week
+
+const dashboardMonday = new Date(dashboardToday);
+
+const dashboardDayOfWeek = dashboardToday.getDay();
+
+const dashboardDaysSinceMonday =
+    (dashboardDayOfWeek + 6) % 7;
+
+dashboardMonday.setDate(
+    dashboardToday.getDate() - dashboardDaysSinceMonday
+);
+
+// Prepare weekly data
+
+const weeklyProgressData = [];
+
+const weeklyDayNames = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+];
+
+// Read checklist data for each day of this week
+
+for (let i = 0; i < 7; i++) {
+
+    const currentDate = new Date(dashboardMonday);
+
+    currentDate.setDate(dashboardMonday.getDate() + i);
+
+    const currentYear = currentDate.getFullYear();
+
+    const currentMonth = String(
+        currentDate.getMonth() + 1
+    ).padStart(2, "0");
+
+    const currentDay = String(
+        currentDate.getDate()
+    ).padStart(2, "0");
+
+    const currentFormattedDate =
+        `${currentYear}-${currentMonth}-${currentDay}`;
+
+    const currentStorageKey =
+        `prepTrackTasks-${currentFormattedDate}`;
+
+    let currentTaskStatus = [];
+
+    try {
+
+        const storedData =
+            localStorage.getItem(currentStorageKey);
+
+        if (storedData !== null) {
+
+            currentTaskStatus = JSON.parse(storedData);
+
+            if (
+                !Array.isArray(currentTaskStatus) ||
+                currentTaskStatus.length !== savedDailyTasks.length ||
+                !currentTaskStatus.every(function (task) {
+                    return typeof task === "boolean";
+                })
+            ) {
+                currentTaskStatus =
+                    savedDailyTasks.map(function () {
+                        return false;
+                    });
+            }
+
+        } else {
+
+            currentTaskStatus =
+                savedDailyTasks.map(function () {
+                    return false;
+                });
+        }
+
+    } catch (error) {
+
+        console.log(
+            "Unable to read weekly task data:",
+            error
+        );
+
+        currentTaskStatus =
+            savedDailyTasks.map(function () {
+                return false;
+            });
+    }
+
+    // Calculate completed tasks for the day
+
+    const dailyCompletedCount =
+        currentTaskStatus.filter(function (task) {
+            return task === true;
+        }).length;
+
+    const dailyTotalCount = savedDailyTasks.length;
+
+    const dailyPercentage =
+        calculateProgress(
+            dailyCompletedCount,
+            dailyTotalCount
+        );
+
+    // Save daily information in an object
+
+    weeklyProgressData.push({
+
+        dayName: weeklyDayNames[i],
+
+        date: currentFormattedDate,
+
+        completed: dailyCompletedCount,
+
+        total: dailyTotalCount,
+
+        percentage: dailyPercentage
+
+    });
+}
 
 
-/* =====================================================
-   END OF PREPTRACK JAVASCRIPT - DAY 26
-===================================================== */
+// Calculate weekly completed tasks
+
+const weeklyCompletedTasks =
+    weeklyProgressData.reduce(function (total, day) {
+
+        return total + day.completed;
+
+    }, 0);
+
+
+// Calculate weekly total tasks
+
+const weeklyTotalTasks =
+    weeklyProgressData.reduce(function (total, day) {
+
+        return total + day.total;
+
+    }, 0);
+
+
+// Calculate weekly progress percentage
+
+const weeklyPercentage =
+    calculateProgress(
+        weeklyCompletedTasks,
+        weeklyTotalTasks
+    );
+
+
+// Display weekly summary
+
+const weeklyCompletedElement =
+    document.getElementById("weekly-completed");
+
+const weeklyTotalElement =
+    document.getElementById("weekly-total");
+
+const weeklyPercentageElement =
+    document.getElementById("weekly-percentage");
+
+if (weeklyCompletedElement) {
+
+    weeklyCompletedElement.textContent =
+        weeklyCompletedTasks;
+}
+
+if (weeklyTotalElement) {
+
+    weeklyTotalElement.textContent =
+        weeklyTotalTasks;
+}
+
+if (weeklyPercentageElement) {
+
+    weeklyPercentageElement.textContent =
+        weeklyPercentage.toFixed(1) + "%";
+}
+
+
+// Display weekly progress bar
+
+const weeklyProgressBar =
+    document.getElementById("weekly-progress-bar");
+
+if (weeklyProgressBar) {
+
+    weeklyProgressBar.style.width =
+        weeklyPercentage + "%";
+}
+
+
+// Display daily progress
+
+const dailyProgressList =
+    document.getElementById("daily-progress-list");
+
+if (dailyProgressList) {
+
+    dailyProgressList.innerHTML = "";
+
+    weeklyProgressData.forEach(function (day) {
+
+        const dailyCard =
+            document.createElement("div");
+
+        dailyCard.className = "daily-progress-item";
+
+        const dailyHeading =
+            document.createElement("h4");
+
+        dailyHeading.textContent =
+            `${day.dayName} (${day.date})`;
+
+        const dailyDetails =
+            document.createElement("p");
+
+        dailyDetails.textContent =
+            `${day.completed}/${day.total} tasks completed`;
+
+        const dailyProgress =
+            document.createElement("progress");
+
+        dailyProgress.max = 100;
+
+        dailyProgress.value = day.percentage;
+
+        const dailyPercentage =
+            document.createElement("p");
+
+        dailyPercentage.textContent =
+            day.percentage.toFixed(1) + "% completed";
+
+        dailyCard.appendChild(dailyHeading);
+
+        dailyCard.appendChild(dailyDetails);
+
+        dailyCard.appendChild(dailyProgress);
+
+        dailyCard.appendChild(dailyPercentage);
+
+        dailyProgressList.appendChild(dailyCard);
+    });
+}
+
+
+// Find best preparation day
+
+const bestPreparationDay =
+    weeklyProgressData.reduce(function (bestDay, currentDay) {
+
+        if (currentDay.completed > bestDay.completed) {
+
+            return currentDay;
+        }
+
+        return bestDay;
+
+    }, weeklyProgressData[0]);
+
+
+const bestPreparationDayElement =
+    document.getElementById("best-preparation-day");
+
+if (bestPreparationDayElement) {
+
+    if (bestPreparationDay.completed === 0) {
+
+        bestPreparationDayElement.textContent =
+            "No tasks completed yet. Start your preparation today!";
+
+    } else {
+
+        bestPreparationDayElement.textContent =
+            `${bestPreparationDay.dayName} was your best day with ${bestPreparationDay.completed} completed tasks!`;
+    }
+}
+
+
+// Weekly motivation
+
+const weeklyMotivationElement =
+    document.getElementById("weekly-motivation");
+
+if (weeklyMotivationElement) {
+
+    if (weeklyPercentage >= 80) {
+
+        weeklyMotivationElement.textContent =
+            "Outstanding! You are building strong placement preparation habits!";
+
+    } else if (weeklyPercentage >= 60) {
+
+        weeklyMotivationElement.textContent =
+            "Great progress! Keep your preparation consistent.";
+
+    } else if (weeklyPercentage >= 30) {
+
+        weeklyMotivationElement.textContent =
+            "Good start! Try to complete more tasks every day.";
+
+    } else {
+
+        weeklyMotivationElement.textContent =
+            "Every successful placement journey starts with consistent practice. Begin today!";
+    }
+}
