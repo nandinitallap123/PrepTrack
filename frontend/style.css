@@ -1,9 +1,4 @@
 
-/* ==========================================
-   PREPTRACK PLACEMENT PREPARATION WEBSITE
-   COMPLETE CSS - DAY 1 TO DAY 9
-   ========================================== */
-
 
 /* ==========================================
    1. CSS RESET AND BOX MODEL
@@ -80,6 +75,9 @@ p {
    ========================================== */
 
 .navbar {
+    positon: sticky;
+    top: 0;
+    z-index: 1000;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -161,11 +159,12 @@ main {
     text-decoration: none;
     cursor: pointer;
 
-    transition: background-color 0.3s ease;
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 .primary-button:hover {
     background-color: #1e40af;
+    transform: scale(1.05);
 }
 
 
@@ -174,14 +173,8 @@ main {
    ========================================== */
 
 .subject-container {
-    display: flex;
-
-    flex-direction: row;
-    flex-wrap: wrap;
-
-    justify-content: center;
-    align-items: stretch;
-
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 25px;
     padding: 30px 15px;
 }
@@ -192,8 +185,8 @@ main {
    ========================================== */
 
 .subject-card {
-    flex: 1 1 230px;
-    max-width: 280px;
+    width: 100%;
+    max-width: none;
     min-height: 230px;
 
     padding: 25px;
@@ -207,17 +200,15 @@ main {
 
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 
 /* SUBJECT CARD HOVER */
 
 .subject-card:hover {
-    transform: translateY(-6px);
-
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
 
 
@@ -541,8 +532,8 @@ a {
     /* MOBILE SUBJECT CARDS */
 
     .subject-container {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .subject-card {
@@ -583,4 +574,46 @@ a {
         padding: 20px 10px;
     }
 
+}
+
+.help-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.help-button:hover {
+    background-color: #1e40af;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-section {
+    animation: fadeIn 1s ease;
+}
+
+.help-button {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.help-button:hover {
+    transform: scale(1.1);
+    background-color: #1e40af;
 }
