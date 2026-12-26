@@ -1100,3 +1100,753 @@ if (weeklyMotivationElement) {
             "Every successful placement journey starts with consistent practice. Begin today!";
     }
 }
+
+
+// Run analytics only on the Analytics page
+
+const analyticsSubjectContainer =
+    document.getElementById("analytics-subject-container");
+
+if (analyticsSubjectContainer) {
+
+    // Display current date
+
+    const analyticsDateElement =
+        document.getElementById("analytics-date");
+
+    const analyticsToday = new Date();
+
+    if (analyticsDateElement) {
+
+        analyticsDateElement.textContent =
+            analyticsToday.toLocaleDateString();
+    }
+
+    // Subject analytics data
+
+    const analyticsSubjects = [
+
+        {
+            name: "Java",
+            plannedHours: 10,
+            completedHours: 7
+        },
+
+        {
+            name: "DSA",
+            plannedHours: 12,
+            completedHours: 8
+        },
+
+        {
+            name: "SQL and DBMS",
+            plannedHours: 5,
+            completedHours: 4
+        },
+
+        {
+            name: "Aptitude",
+            plannedHours: 4,
+            completedHours: 2
+        },
+
+        {
+            name: "Spoken English",
+            plannedHours: 4,
+            completedHours: 3
+        }
+    ];
+
+    // Calculate planned study hours
+
+    const analyticsTotalPlannedHours =
+        analyticsSubjects.reduce(function(total, subject) {
+
+            return total + subject.plannedHours;
+
+        }, 0);
+
+    // Calculate completed study hours
+
+    const analyticsTotalCompletedHours =
+        analyticsSubjects.reduce(function(total, subject) {
+
+            return total + subject.completedHours;
+
+        }, 0);
+
+    // Calculate subject-wise progress
+
+    analyticsSubjects.forEach(function(subject) {
+
+        subject.progress = calculateProgress(
+            subject.completedHours,
+            subject.plannedHours
+        );
+
+    });
+
+    // Calculate overall study progress
+
+    const analyticsStudyProgress =
+        calculateProgress(
+            analyticsTotalCompletedHours,
+            analyticsTotalPlannedHours
+        );
+
+    // Get weekly task data from Day 27
+
+    const analyticsCompletedTasks =
+        typeof weeklyCompletedTasks !== "undefined"
+            ? weeklyCompletedTasks
+            : 0;
+
+    const analyticsTotalTasks =
+        typeof weeklyTotalTasks !== "undefined"
+            ? weeklyTotalTasks
+            : 0;
+
+    const analyticsTaskCompletion =
+        calculateProgress(
+            analyticsCompletedTasks,
+            analyticsTotalTasks
+        );
+
+    // Preparation score
+
+    const analyticsPreparationScore =
+        Math.round(
+            (analyticsStudyProgress * 0.5) +
+            (analyticsTaskCompletion * 0.5)
+        );
+
+    // Display study hours
+
+    const analyticsStudyHoursElement =
+        document.getElementById("analytics-study-hours");
+
+    if (analyticsStudyHoursElement) {
+
+        analyticsStudyHoursElement.textContent =
+            `${analyticsTotalCompletedHours}/${analyticsTotalPlannedHours}`;
+    }
+
+    // Display completed tasks
+
+    const analyticsCompletedTasksElement =
+        document.getElementById("analytics-completed-tasks");
+
+    if (analyticsCompletedTasksElement) {
+
+        analyticsCompletedTasksElement.textContent =
+            `${analyticsCompletedTasks}/${analyticsTotalTasks}`;
+    }
+
+    // Display task completion percentage
+
+    const analyticsCompletionElement =
+        document.getElementById("analytics-completion");
+
+    if (analyticsCompletionElement) {
+
+        analyticsCompletionElement.textContent =
+            analyticsTaskCompletion.toFixed(1) + "%";
+    }
+
+    // Display preparation score
+
+    const analyticsScoreElement =
+        document.getElementById("analytics-score");
+
+    if (analyticsScoreElement) {
+
+        analyticsScoreElement.textContent =
+            `${analyticsPreparationScore}/100`;
+    }
+
+    // Display subject-wise analytics
+
+    analyticsSubjectContainer.innerHTML = "";
+
+    analyticsSubjects.forEach(function(subject) {
+
+        const subjectCard =
+            document.createElement("div");
+
+        subjectCard.className =
+            "analytics-subject-card";
+
+        const subjectHeading =
+            document.createElement("h3");
+
+        subjectHeading.textContent =
+            subject.name;
+
+        const subjectHours =
+            document.createElement("p");
+
+        subjectHours.textContent =
+            `Completed Hours: ${subject.completedHours}/${subject.plannedHours}`;
+
+        const subjectPercentage =
+            document.createElement("p");
+
+        subjectPercentage.textContent =
+            `Progress: ${subject.progress.toFixed(1)}%`;
+
+        const subjectProgress =
+            document.createElement("progress");
+
+        subjectProgress.className =
+            "analytics-subject-progress";
+
+        subjectProgress.max = 100;
+
+        subjectProgress.value =
+            subject.progress;
+
+        subjectCard.appendChild(subjectHeading);
+
+        subjectCard.appendChild(subjectHours);
+
+        subjectCard.appendChild(subjectPercentage);
+
+        subjectCard.appendChild(subjectProgress);
+
+        analyticsSubjectContainer.appendChild(subjectCard);
+
+    });
+
+    // Display overall study progress bar
+
+    const analyticsProgressBar =
+        document.getElementById("analytics-progress-bar");
+
+    if (analyticsProgressBar) {
+
+        analyticsProgressBar.style.width =
+            analyticsStudyProgress + "%";
+    }
+
+    // Display progress message
+
+    const analyticsProgressMessage =
+        document.getElementById("analytics-progress-message");
+
+    if (analyticsProgressMessage) {
+
+        analyticsProgressMessage.textContent =
+            `You completed ${analyticsTotalCompletedHours} out of ${analyticsTotalPlannedHours} planned study hours (${analyticsStudyProgress.toFixed(1)}%).`;
+    }
+
+    // Display preparation recommendation
+
+    const analyticsRecommendation =
+        document.getElementById("analytics-recommendation-message");
+
+    if (analyticsRecommendation) {
+
+        if (analyticsPreparationScore >= 80) {
+
+            analyticsRecommendation.textContent =
+                "Excellent preparation! Maintain your consistency and focus on mock interviews.";
+
+        } else if (analyticsPreparationScore >= 60) {
+
+            analyticsRecommendation.textContent =
+                "Good progress! Increase coding practice and revise important interview topics.";
+
+        } else if (analyticsPreparationScore >= 40) {
+
+            analyticsRecommendation.textContent =
+                "You are making progress. Follow your daily planner and complete more preparation tasks.";
+
+        } else {
+
+            analyticsRecommendation.textContent =
+                "Start with Java fundamentals, daily DSA practice, aptitude, and spoken English. Consistency is important.";
+        }
+    }
+
+}
+
+/* ============================================
+   DAY 29 - PLACEMENT READINESS QUIZ
+============================================ */
+
+// Run quiz only on quiz.html
+
+const startQuizButton =
+    document.getElementById("start-quiz");
+
+if (startQuizButton) {
+
+    // Quiz questions
+
+    const placementQuizQuestions = [
+
+        {
+            question: "Which keyword is used to create a class in Java?",
+            options: ["function", "class", "define", "object"],
+            answer: 1,
+            topic: "Java"
+        },
+
+        {
+            question: "Which data structure follows LIFO?",
+            options: ["Queue", "Stack", "Array", "Linked List"],
+            answer: 1,
+            topic: "DSA"
+        },
+
+        {
+            question: "Which SQL command retrieves data from a table?",
+            options: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+            answer: 2,
+            topic: "SQL"
+        },
+
+        {
+            question: "What is the time complexity of binary search?",
+            options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+            answer: 1,
+            topic: "DSA"
+        },
+
+        {
+            question: "Which Java concept allows one class to acquire another class's properties?",
+            options: ["Encapsulation", "Inheritance", "Abstraction", "Polymorphism"],
+            answer: 1,
+            topic: "Java"
+        },
+
+        {
+            question: "What is the output of 10 % 3 in Java?",
+            options: ["1", "3", "0", "10"],
+            answer: 0,
+            topic: "Java"
+        },
+
+        {
+            question: "A number increases from 100 to 120. What is the percentage increase?",
+            options: ["10%", "15%", "20%", "25%"],
+            answer: 2,
+            topic: "Aptitude"
+        },
+
+        {
+            question: "Which SQL clause filters grouped records?",
+            options: ["WHERE", "ORDER BY", "HAVING", "GROUP BY"],
+            answer: 2,
+            topic: "SQL"
+        },
+
+        {
+            question: "Which Java collection stores unique elements?",
+            options: ["List", "Set", "ArrayList", "Queue"],
+            answer: 1,
+            topic: "Java"
+        },
+
+        {
+            question: "If 5 workers complete a task in 10 days, how many days will 10 workers take at the same rate?",
+            options: ["2 days", "5 days", "10 days", "20 days"],
+            answer: 1,
+            topic: "Aptitude"
+        }
+
+    ];
+
+    // HTML elements
+
+    const quizArea =
+        document.getElementById("quiz-area");
+
+    const quizResult =
+        document.getElementById("quiz-result");
+
+    const quizQuestionsContainer =
+        document.getElementById("quiz-questions");
+
+    const submitQuizButton =
+        document.getElementById("submit-quiz");
+
+    const restartQuizButton =
+        document.getElementById("restart-quiz");
+
+    const quizTimerElement =
+        document.getElementById("quiz-timer");
+
+    const quizIntro =
+        document.querySelector(".quiz-intro");
+
+    // Quiz variables
+
+    let quizTimeRemaining = 300;
+
+    let quizTimerInterval = null;
+
+    let quizSubmitted = false;
+
+    // Display question count
+
+    const quizTotalElement =
+        document.getElementById("quiz-total");
+
+    const quizQuestionCountElement =
+        document.getElementById("quiz-question-count");
+
+    if (quizTotalElement) {
+
+        quizTotalElement.textContent =
+            placementQuizQuestions.length;
+    }
+
+    if (quizQuestionCountElement) {
+
+        quizQuestionCountElement.textContent =
+            placementQuizQuestions.length;
+    }
+
+    // Generate quiz questions
+
+    function displayPlacementQuizQuestions() {
+
+        quizQuestionsContainer.innerHTML = "";
+
+        placementQuizQuestions.forEach(function(question, index) {
+
+            const questionCard =
+                document.createElement("div");
+
+            questionCard.className =
+                "quiz-question-card";
+
+            const questionHeading =
+                document.createElement("h3");
+
+            questionHeading.textContent =
+                `${index + 1}. ${question.question}`;
+
+            questionCard.appendChild(questionHeading);
+
+            question.options.forEach(function(option, optionIndex) {
+
+                const optionLabel =
+                    document.createElement("label");
+
+                optionLabel.className =
+                    "quiz-option";
+
+                const optionInput =
+                    document.createElement("input");
+
+                optionInput.type = "radio";
+
+                optionInput.name =
+                    `question-${index}`;
+
+                optionInput.value =
+                    optionIndex;
+
+                const optionText =
+                    document.createTextNode(option);
+
+                optionLabel.appendChild(optionInput);
+
+                optionLabel.appendChild(optionText);
+
+                questionCard.appendChild(optionLabel);
+
+            });
+
+            quizQuestionsContainer.appendChild(questionCard);
+
+        });
+
+    }
+
+    // Start countdown timer
+
+    function startPlacementQuizTimer() {
+
+        quizTimeRemaining = 300;
+
+        quizTimerElement.textContent = "05:00";
+
+        quizTimerInterval = setInterval(function() {
+
+            quizTimeRemaining--;
+
+            const minutes =
+                Math.floor(quizTimeRemaining / 60);
+
+            const seconds =
+                quizTimeRemaining % 60;
+
+            quizTimerElement.textContent =
+                `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+            if (quizTimeRemaining <= 0) {
+
+                clearInterval(quizTimerInterval);
+
+                submitPlacementQuiz();
+            }
+
+        }, 1000);
+
+    }
+
+    // Start quiz
+
+    startQuizButton.addEventListener("click", function() {
+
+        quizIntro.hidden = true;
+
+        quizArea.hidden = false;
+
+        quizResult.hidden = true;
+
+        quizSubmitted = false;
+
+        displayPlacementQuizQuestions();
+
+        startPlacementQuizTimer();
+
+    });
+
+    // Submit quiz and calculate result
+
+    function submitPlacementQuiz() {
+
+        if (quizSubmitted) {
+            return;
+        }
+
+        quizSubmitted = true;
+
+        clearInterval(quizTimerInterval);
+
+        let correctAnswers = 0;
+
+        let wrongAnswers = 0;
+
+        const quizUserAnswers = [];
+
+        placementQuizQuestions.forEach(function(question, index) {
+
+            const selectedAnswer =
+                document.querySelector(
+                    `input[name="question-${index}"]:checked`
+                );
+
+            const userAnswer =
+                selectedAnswer
+                    ? Number(selectedAnswer.value)
+                    : -1;
+
+            quizUserAnswers.push(userAnswer);
+
+            if (userAnswer === question.answer) {
+
+                correctAnswers++;
+
+            } else {
+
+                wrongAnswers++;
+            }
+
+        });
+
+        const totalQuestions =
+            placementQuizQuestions.length;
+
+        const quizPercentage =
+            calculateProgress(
+                correctAnswers,
+                totalQuestions
+            );
+
+        // Display results
+
+        quizArea.hidden = true;
+
+        quizResult.hidden = false;
+
+        document.getElementById("quiz-score").textContent =
+            `${correctAnswers}/${totalQuestions}`;
+
+        document.getElementById("quiz-correct").textContent =
+            correctAnswers;
+
+        document.getElementById("quiz-incorrect").textContent =
+            wrongAnswers;
+
+        document.getElementById("quiz-percentage").textContent =
+            quizPercentage.toFixed(1) + "%";
+
+        // Readiness feedback
+
+        const quizReadiness =
+            document.getElementById("quiz-readiness");
+
+        if (quizPercentage >= 80) {
+
+            quizReadiness.textContent =
+                "Excellent! You have a strong foundation. Keep practicing advanced interview questions.";
+
+        } else if (quizPercentage >= 60) {
+
+            quizReadiness.textContent =
+                "Good preparation! Revise the questions you missed and continue practicing.";
+
+        } else if (quizPercentage >= 40) {
+
+            quizReadiness.textContent =
+                "You are progressing. Strengthen Java, DSA, SQL and aptitude fundamentals.";
+
+        } else {
+
+            quizReadiness.textContent =
+                "Keep learning! Revise the fundamentals and try this test again.";
+        }
+
+        // Generate answer review
+
+        const quizReview =
+            document.getElementById("quiz-review");
+
+        quizReview.innerHTML = "";
+
+        placementQuizQuestions.forEach(function(question, index) {
+
+            const reviewCard =
+                document.createElement("div");
+
+            reviewCard.className =
+                "quiz-review-card";
+
+            const reviewQuestion =
+                document.createElement("h4");
+
+            reviewQuestion.textContent =
+                `${index + 1}. ${question.question}`;
+
+            const correctAnswerText =
+                document.createElement("p");
+
+            correctAnswerText.textContent =
+                `Correct Answer: ${question.options[question.answer]}`;
+
+            correctAnswerText.className =
+                "quiz-correct-answer";
+
+            const userAnswerText =
+                document.createElement("p");
+
+            if (quizUserAnswers[index] === question.answer) {
+
+                userAnswerText.textContent =
+                    "Your Answer: Correct";
+
+                userAnswerText.className =
+                    "quiz-correct-answer";
+
+            } else if (quizUserAnswers[index] === -1) {
+
+                userAnswerText.textContent =
+                    "Your Answer: Not Answered";
+
+                userAnswerText.className =
+                    "quiz-wrong-answer";
+
+            } else {
+
+                userAnswerText.textContent =
+                    `Your Answer: ${question.options[quizUserAnswers[index]]}`;
+
+                userAnswerText.className =
+                    "quiz-wrong-answer";
+            }
+
+            const topicText =
+                document.createElement("p");
+
+            topicText.textContent =
+                `Topic: ${question.topic}`;
+
+            reviewCard.appendChild(reviewQuestion);
+
+            reviewCard.appendChild(userAnswerText);
+
+            reviewCard.appendChild(correctAnswerText);
+
+            reviewCard.appendChild(topicText);
+
+            quizReview.appendChild(reviewCard);
+
+        });
+
+        // Save quiz result
+
+        const quizResultData = {
+
+            date: new Date().toLocaleDateString(),
+
+            score: correctAnswers,
+
+            total: totalQuestions,
+
+            percentage: quizPercentage,
+
+            correct: correctAnswers,
+
+            incorrect: wrongAnswers
+
+        };
+
+        try {
+
+            localStorage.setItem(
+                "prepTrackLatestQuizResult",
+                JSON.stringify(quizResultData)
+            );
+
+        } catch (error) {
+
+            console.log(
+                "Unable to save quiz result:",
+                error
+            );
+        }
+
+    }
+
+    // Submit button
+
+    submitQuizButton.addEventListener("click", function() {
+
+        submitPlacementQuiz();
+
+    });
+
+    // Restart quiz
+
+    restartQuizButton.addEventListener("click", function() {
+
+        clearInterval(quizTimerInterval);
+
+        quizResult.hidden = true;
+
+        quizIntro.hidden = false;
+
+        quizArea.hidden = true;
+
+        quizTimeRemaining = 300;
+
+        quizSubmitted = false;
+
+    });
+
+}

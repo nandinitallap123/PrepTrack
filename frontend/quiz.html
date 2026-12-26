@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrepTrack - Placement Readiness Test</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>PrepTrack</h1>
+
+        <p>Your Journey to a Dream Company</p>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="tracker.html">Daily Tracker</a>
+
+            <a href="weekly-planner.html">Weekly Planner</a>
+
+            <a href="interview.html">Interview Preparation</a>
+
+            <a href="analytics.html">Analytics</a>
+
+            <a href="quiz.html">Placement Quiz</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="quiz-intro">
+
+            <h2>Placement Readiness Test</h2>
+
+            <p>
+                Test your Java, DSA, SQL and aptitude knowledge.
+            </p>
+
+            <p>
+                Total Questions: <span id="quiz-total">10</span>
+            </p>
+
+            <p>
+                Time Limit: 5 Minutes
+            </p>
+
+            <button id="start-quiz" class="primary-button">
+                Start Test
+            </button>
+
+        </section>
+
+        <section id="quiz-area" class="quiz-area" hidden>
+
+            <div class="quiz-header">
+
+                <h3>Placement Practice Test</h3>
+
+                <p>
+                    Time Remaining:
+                    <span id="quiz-timer">05:00</span>
+                </p>
+
+                <p>
+                    Question:
+                    <span id="quiz-question-number">1</span>
+                    /
+                    <span id="quiz-question-count">10</span>
+                </p>
+
+            </div>
+
+            <div id="quiz-questions"></div>
+
+            <button id="submit-quiz" class="primary-button">
+                Submit Test
+            </button>
+
+        </section>
+
+        <section id="quiz-result" class="quiz-result" hidden>
+
+            <h2>Test Completed!</h2>
+
+            <p>
+                Your Score:
+                <span id="quiz-score">0</span>
+            </p>
+
+            <p>
+                Correct Answers:
+                <span id="quiz-correct">0</span>
+            </p>
+
+            <p>
+                Incorrect Answers:
+                <span id="quiz-incorrect">0</span>
+            </p>
+
+            <p>
+                Percentage:
+                <span id="quiz-percentage">0%</span>
+            </p>
+
+            <h3>Placement Readiness</h3>
+
+            <p id="quiz-readiness"></p>
+
+            <h3>Answer Review</h3>
+
+            <div id="quiz-review"></div>
+
+            <button id="restart-quiz" class="primary-button">
+                Try Again
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>PrepTrack | Placement Preparation Tracker</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

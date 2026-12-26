@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrepTrack - Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>PrepTrack</h1>
+
+        <p>Your Journey to a Dream Company</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="tracker.html">Daily Tracker</a>
+            <a href="weekly-planner.html">Weekly Planner</a>
+            <a href="interview.html">Interview Preparation</a>
+            <a href="analytics.html">Analytics</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="analytics-heading">
+
+            <h2>Placement Preparation Analytics</h2>
+
+            <p>
+                Analyze your preparation and improve your performance.
+            </p>
+
+            <p>
+                Dashboard Date:
+                <span id="analytics-date"></span>
+            </p>
+
+        </section>
+
+        <!-- OVERALL STATISTICS -->
+
+        <section id="analytics-summary">
+
+            <h2>Overall Performance</h2>
+
+            <div class="analytics-summary-grid">
+
+                <div class="analytics-card">
+                    <h3>Study Hours</h3>
+                    <p id="analytics-study-hours">0</p>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Completed Tasks</h3>
+                    <p id="analytics-completed-tasks">0</p>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Task Completion</h3>
+                    <p id="analytics-completion">0%</p>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Preparation Score</h3>
+                    <p id="analytics-score">0/100</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUBJECT ANALYTICS -->
+
+        <section id="subject-analytics">
+
+            <h2>Subject-Wise Preparation</h2>
+
+            <div id="analytics-subject-container"></div>
+
+        </section>
+
+        <!-- OVERALL PROGRESS -->
+
+        <section id="overall-analytics">
+
+            <h2>Overall Progress</h2>
+
+            <div class="analytics-progress-container">
+
+                <div id="analytics-progress-bar"></div>
+
+            </div>
+
+            <p id="analytics-progress-message">
+                Start your preparation today!
+            </p>
+
+        </section>
+
+        <!-- RECOMMENDATION -->
+
+        <section id="analytics-recommendation">
+
+            <h2>Preparation Recommendation</h2>
+
+            <p id="analytics-recommendation-message">
+                Keep learning consistently!
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>PrepTrack | Placement Preparation Tracker</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
