@@ -10,15 +10,35 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary-color: #1e3a8a;
+    --secondary-color: #2563eb;
+    --accent-color: #f59e0b;
 
+    --background-color: #f1f5f9;
+    --card-background: #ffffff;
+
+    --text-color: #1f2937;
+    --muted-text: #64748b;
+
+    --border-color: #d1d5db;
+
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 30px;
+
+    --card-radius: 12px;
+}
 /* ==========================================
    2. GENERAL BODY STYLING
    ========================================== */
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f7fb;
-    color: #333333;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
     line-height: 1.6;
 }
 
@@ -28,12 +48,12 @@ body {
    ========================================== */
 
 h1 {
-    color: #1e3a8a;
+    color: var(--primary-color);
     margin-bottom: 15px;
 }
 
 h2 {
-    color: #1e40af;
+    color: var(--primary-color);
     margin-bottom: 12px;
 }
 
@@ -52,9 +72,9 @@ p {
    ========================================== */
 
 .main-header {
-    background-color: #1e3a8a;
+    background-color: var(--primary-color);
     color: white;
-    padding: 25px;
+    padding: var(--spacing-large);
     text-align: center;
 }
 
@@ -189,12 +209,12 @@ main {
     max-width: none;
     min-height: 230px;
 
-    padding: 25px;
+    padding: var(--spacing-large);
 
-    background-color: white;
+    background-color: var(--card-background);
 
-    border: 1px solid #d1d5db;
-    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
 
     text-align: center;
 
@@ -616,4 +636,19 @@ a {
 .help-button:hover {
     transform: scale(1.1);
     background-color: #1e40af;
+}
+
+body.dark-mode {
+    --background-color: #111827;
+    --card-background: #1f2937;
+    --text-color: #f9fafb;
+    --muted-text: #9ca3af;
+    --border-color: #374151;
+    --primary-color: #93c5fd;
+    --secondary-color: #60a5fa;
+}
+.theme-message {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin-top: var(--spacing-small);
 }
