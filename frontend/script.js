@@ -198,3 +198,33 @@ if (loginForm) {
     });
 
 }
+const placementSubjects = [
+    "Java Programming",
+    "Data Structures and Algorithms",
+    "SQL and DBMS",
+    "Aptitude",
+    "Spoken English",
+    "Interview Preparation"
+];
+
+// Get the HTML list element
+const subjectList = document.getElementById("subject-list");
+
+// Display subjects dynamically
+if (subjectList) {
+    for (let subject of placementSubjects) {
+        const listItem = document.createElement("li");
+
+        listItem.textContent = subject;
+
+        subjectList.appendChild(listItem);
+    }
+}
+
+// Display array information in console
+console.log("Total Placement Subjects:", placementSubjects.length);
+
+console.log("First Subject:", placementSubjects[0]);
+
+console.log("Is Java included?",
+    placementSubjects.includes("Java Programming"));

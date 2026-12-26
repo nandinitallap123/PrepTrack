@@ -821,3 +821,21 @@ if (checklistContainer && checklistProgress) {
     margin-top: 15px;
     font-size: 14px;
 }
+.subject-list-section {
+    background-color: var(--card-background);
+    color: var(--text-color);
+    padding: 25px;
+    margin: 25px 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+}
+
+.subject-list-section ul {
+    padding-left: 25px;
+}
+
+.subject-list-section li {
+    color: var(--muted-text);
+    margin: 12px 0;
+    font-size: 16px;
+}
