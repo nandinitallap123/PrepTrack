@@ -105,3 +105,96 @@ const motivationElement = document.getElementById("motivation-message");
 if (motivationElement) {
     motivationElement.textContent = getMotivationMessage(75);
 }
+const signupForm = document.getElementById("signup-form");
+
+if (signupForm) {
+
+    signupForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("full-name").value.trim();
+
+        const email = document.getElementById("signup-email").value.trim();
+
+        const password = document.getElementById("signup-password").value;
+
+        const confirmPassword =
+            document.getElementById("confirm-password").value;
+
+        const message = document.getElementById("signup-message");
+
+        if (name === "") {
+            message.textContent = "Please enter your full name.";
+            message.style.color = "red";
+            return;
+        }
+
+        if (email === "") {
+            message.textContent = "Please enter your email.";
+            message.style.color = "red";
+            return;
+        }
+
+        if (password.length < 8) {
+            message.textContent =
+                "Password must contain at least 8 characters.";
+
+            message.style.color = "red";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match.";
+            message.style.color = "red";
+            return;
+        }
+
+        message.textContent =
+            "Signup validation successful! Backend registration is not connected yet.";
+
+        message.style.color = "green";
+
+    });
+
+}
+
+// Day 21 - Login Form Validation
+
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("login-email").value.trim();
+
+        const password =
+            document.getElementById("login-password").value;
+
+        const message =
+            document.getElementById("login-message");
+
+        if (email === "") {
+            message.textContent = "Please enter your email.";
+            message.style.color = "red";
+            return;
+        }
+
+        if (password === "") {
+            message.textContent = "Please enter your password.";
+            message.style.color = "red";
+            return;
+        }
+
+        message.textContent =
+            "Login form validated. Real authentication is not connected yet.";
+
+        message.style.color = "green";
+
+    });
+
+}
