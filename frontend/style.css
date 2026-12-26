@@ -76,3 +76,111 @@ footer {
     text-align: center;
     padding: 15px;
 }
+
+/* DAY 7 - HEADER STYLING */
+
+.main-header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+#main-title {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 18px;
+    color: #dbeafe;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+    margin-top: 20px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    padding: 10px;
+    display: inline-block;
+}
+
+.navbar a:hover {
+    background-color: #3b82f6;
+    border-radius: 5px;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    text-align: center;
+    padding: 30px;
+    background-color: #eff6ff;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+/* PRIMARY BUTTON */
+
+.primary-button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.primary-button:hover {
+    background-color: #1e40af;
+}
+
+/* SUBJECT CARD CONTAINER */
+
+.subject-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* SUBJECT CARDS */
+
+.subject-card {
+    background-color: white;
+    width: 220px;
+    padding: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* CARD HOVER EFFECT */
+
+.subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* SUBJECT BUTTON */
+
+.subject-button {
+    display: inline-block;
+    background-color: #059669;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.subject-button:hover {
+    background-color: #047857;
+}
