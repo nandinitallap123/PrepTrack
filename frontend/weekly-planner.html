@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepTrack - Weekly Planner</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>PrepTrack</h1>
+        <p>Plan Your Week. Prepare for Your Placement.</p>
+
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="login.html">Login</a> |
+            <a href="signup.html">Sign Up</a> |
+            <a href="tracker.html">Daily Tracker</a> |
+            <a href="weekly-planner.html">Weekly Planner</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <section>
+            <h2>My Weekly Study Plan</h2>
+            <p>Organize your placement preparation for the entire week.</p>
+        </section>
+
+        <section>
+            <h2>Set Weekly Goals</h2>
+
+            <form>
+
+                <label for="week-start">Week Starting Date:</label>
+                <input type="date" id="week-start" name="week-start">
+
+                <br><br>
+
+                <label for="java-goal">Java Programs to Practice:</label>
+                <input type="number" id="java-goal"
+                       name="java-goal" min="1" max="100">
+
+                <br><br>
+
+                <label for="dsa-goal">DSA Problems to Solve:</label>
+                <input type="number" id="dsa-goal"
+                       name="dsa-goal" min="1" max="100">
+
+                <br><br>
+
+                <label for="sql-goal">SQL Queries to Practice:</label>
+                <input type="number" id="sql-goal"
+                       name="sql-goal" min="1" max="100">
+
+                <br><br>
+
+                <label for="english-goal">English Practice Days:</label>
+                <input type="number" id="english-goal"
+                       name="english-goal" min="1" max="7">
+
+                <br><br>
+
+                <button type="button">Save Weekly Goals</button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Weekly Schedule</h2>
+
+            <table border="1">
+
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Java</th>
+                        <th>DSA</th>
+                        <th>SQL / DBMS</th>
+                        <th>Aptitude</th>
+                        <th>English</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Monday</td>
+                        <td>Variables</td>
+                        <td>Arrays</td>
+                        <td>SELECT Queries</td>
+                        <td>Percentages</td>
+                        <td>Speaking Practice</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>Operators</td>
+                        <td>Searching</td>
+                        <td>WHERE Clause</td>
+                        <td>Ratios</td>
+                        <td>Vocabulary</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>Conditions</td>
+                        <td>Sorting</td>
+                        <td>GROUP BY</td>
+                        <td>Profit and Loss</td>
+                        <td>Self Introduction</td>
+                    </tr>
+
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Loops</td>
+                        <td>Strings</td>
+                        <td>JOIN Queries</td>
+                        <td>Time and Work</td>
+                        <td>Interview Practice</td>
+                    </tr>
+
+                    <tr>
+                        <td>Friday</td>
+                        <td>Methods</td>
+                        <td>Recursion</td>
+                        <td>Subqueries</td>
+                        <td>Time and Distance</td>
+                        <td>Group Discussion</td>
+                    </tr>
+
+                    <tr>
+                        <td>Saturday</td>
+                        <td>Revision</td>
+                        <td>Coding Practice</td>
+                        <td>SQL Practice</td>
+                        <td>Mock Test</td>
+                        <td>Speaking Practice</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sunday</td>
+                        <td>Weekly Revision</td>
+                        <td>Problem Review</td>
+                        <td>DBMS Revision</td>
+                        <td>Test Analysis</td>
+                        <td>Weekly Review</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Add a New Study Task</h2>
+
+            <form>
+
+                <label for="task-name">Task Name:</label>
+                <input type="text" id="task-name"
+                       name="task-name"
+                       placeholder="Enter your study task"
+                       required>
+
+                <br><br>
+
+                <label for="subject">Select Subject:</label>
+
+                <select id="subject" name="subject">
+
+                    <option value="">Choose Subject</option>
+                    <option value="java">Java</option>
+                    <option value="dsa">DSA</option>
+                    <option value="sql">SQL and DBMS</option>
+                    <option value="aptitude">Aptitude</option>
+                    <option value="english">English</option>
+                    <option value="interview">Interview Preparation</option>
+
+                </select>
+
+                <br><br>
+
+                <label for="task-date">Task Date:</label>
+                <input type="date" id="task-date"
+                       name="task-date" required>
+
+                <br><br>
+
+                <label for="priority">Priority:</label>
+
+                <select id="priority" name="priority">
+
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+
+                </select>
+
+                <br><br>
+
+                <label for="description">Task Description:</label>
+
+                <br>
+
+                <textarea id="description"
+                          name="description"
+                          rows="5"
+                          cols="40"
+                          placeholder="Write your task details here">
+                </textarea>
+
+                <br><br>
+
+                <button type="button">Add Task</button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Weekly Motivation</h2>
+
+            <blockquote>
+                Small daily improvements lead to big career achievements.
+            </blockquote>
+
+            <p>Stay consistent and keep preparing for your dream company.</p>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>PrepTrack | Stay Consistent. Get Placed.</p>
+    </footer>
+
+</body>
+</html>
