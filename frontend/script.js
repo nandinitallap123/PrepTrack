@@ -1,111 +1,183 @@
 
-/* PrepTrack - Day 16 JavaScript */
+/* =====================================================
+   PREPTRACK - PLACEMENT PREPARATION TRACKER
+   COMPLETE JAVASCRIPT
+   DAY 16 TO DAY 26
+===================================================== */
 
-// Website information
+
+/* =====================================================
+   DAY 16 - JAVASCRIPT VARIABLES AND BASICS
+===================================================== */
+
 const websiteName = "PrepTrack";
 const tagline = "Your Journey to a Dream Company";
 
-// Student information
-let studentName = "Student";
+let studentName = "Nandini";
 let dailyStudyHours = 5;
 
-// Subjects
-const subjects = ["Java", "DSA", "SQL", "Aptitude"];
+const basicSubjects = ["Java", "DSA", "SQL", "Aptitude"];
 
-// Display information in browser console
-console.log("Website:", websiteName);
+console.log("Website Name:", websiteName);
 console.log("Tagline:", tagline);
-console.log("Student:", studentName);
+console.log("Student Name:", studentName);
 console.log("Daily Study Hours:", dailyStudyHours);
-console.log("Subjects:", subjects);
+console.log("Subjects:", basicSubjects);
 
-// Calculate total study time for 7 days
 let weeklyStudyHours = dailyStudyHours * 7;
 
 console.log("Weekly Study Hours:", weeklyStudyHours);
-let javaCompleted = true;
-let dsaCompleted = true;
-let sqlCompleted = false;
-let aptitudeCompleted = true;
 
-let completedTasks = 0;
-let totalTasks = 4;
 
-if (javaCompleted) {
-    completedTasks++;
-}
+/* =====================================================
+   DAY 17 - CONDITIONS AND SWITCH
+===================================================== */
 
-if (dsaCompleted) {
-    completedTasks++;
-}
+let preparationProgress = 60;
 
-if (sqlCompleted) {
-    completedTasks++;
-}
-
-if (aptitudeCompleted) {
-    completedTasks++;
-}
-
-let progressPercentage = (completedTasks / totalTasks) * 100;
-
-console.log("Today's Preparation Report");
-console.log("--------------------------");
-console.log("Completed Tasks:", completedTasks);
-console.log("Total Tasks:", totalTasks);
-console.log("Progress:", progressPercentage + "%");
-
-if (progressPercentage === 100) {
-    console.log("Excellent! All tasks completed.");
-} else if (progressPercentage >= 75) {
-    console.log("Great progress! Keep going.");
-} else if (progressPercentage >= 50) {
-    console.log("Good start. Complete the remaining tasks.");
+if (preparationProgress >= 80) {
+    console.log("Excellent preparation!");
+} else if (preparationProgress >= 50) {
+    console.log("Good preparation. Keep improving!");
+} else if (preparationProgress >= 30) {
+    console.log("You are making progress.");
 } else {
-    console.log("Focus on improving today's preparation.");
+    console.log("Start your preparation seriously.");
 }
-const dailyTasks = [
-    "Complete Java lesson",
-    "Practice 3 DSA problems",
-    "Revise SQL concepts",
-    "Solve aptitude questions",
-    "Practice spoken English"
+
+let preparationLevel = "Intermediate";
+
+switch (preparationLevel) {
+
+    case "Beginner":
+        console.log("Focus on Java basics and coding logic.");
+        break;
+
+    case "Intermediate":
+        console.log("Practice DSA and technical subjects.");
+        break;
+
+    case "Advanced":
+        console.log("Focus on mock interviews and projects.");
+        break;
+
+    default:
+        console.log("Select a valid preparation level.");
+}
+
+
+/* =====================================================
+   DAY 18 - LOOPS
+===================================================== */
+
+console.log("Placement Preparation Subjects:");
+
+for (let i = 0; i < basicSubjects.length; i++) {
+    console.log(basicSubjects[i]);
+}
+
+let loopStudyHours = 0;
+
+for (let day = 1; day <= 7; day++) {
+    loopStudyHours += dailyStudyHours;
+}
+
+console.log("Weekly Study Hours:", loopStudyHours);
+
+
+/* =====================================================
+   DAY 19 - FUNCTIONS
+===================================================== */
+
+function displayWelcome() {
+    console.log("Welcome to PrepTrack!");
+    console.log("Stay consistent with your placement preparation.");
+}
+
+function calculateWeeklyStudyHours(dailyHours, days) {
+    return dailyHours * days;
+}
+
+function calculateProgress(completedTasks, totalTasks) {
+
+    if (totalTasks <= 0) {
+        return 0;
+    }
+
+    return (completedTasks / totalTasks) * 100;
+}
+
+function getPreparationStatus(progress) {
+
+    if (progress >= 100) {
+        return "All tasks completed!";
+    } else if (progress >= 75) {
+        return "Great progress! Keep going.";
+    } else if (progress >= 50) {
+        return "Good start. Complete more tasks.";
+    } else {
+        return "Keep practicing consistently.";
+    }
+}
+
+displayWelcome();
+
+console.log(
+    "Weekly Hours:",
+    calculateWeeklyStudyHours(5, 7)
+);
+
+console.log(
+    "Preparation Progress:",
+    calculateProgress(3, 5),
+    "%"
+);
+
+console.log(
+    "Preparation Status:",
+    getPreparationStatus(60)
+);
+
+
+/* =====================================================
+   DAY 20 - DOM MANIPULATION AND EVENTS
+===================================================== */
+
+// Motivation button
+
+const motivationButton = document.getElementById("motivation-button");
+
+const motivationMessage = document.getElementById("motivation-message");
+
+const motivationQuotes = [
+    "Believe in yourself and keep learning!",
+    "Consistency is the key to placement success!",
+    "Every coding problem makes you stronger!",
+    "Small daily progress creates big results!",
+    "Your dream company is worth the effort!"
 ];
 
-const checklistContainer = document.getElementById("dynamic-checklist");
+if (motivationButton && motivationMessage) {
 
-if (checklistContainer) {
-    for (let task of dailyTasks) {
-        const taskItem = document.createElement("p");
+    motivationButton.addEventListener("click", function () {
 
-        taskItem.innerHTML = `
-            <label>
-                <input type="checkbox">
-                ${task}
-            </label>
-        `;
+        const randomIndex = Math.floor(
+            Math.random() * motivationQuotes.length
+        );
 
-        checklistContainer.appendChild(taskItem);
-    }
-}
-function getMotivationMessage(progress) {
-    if (progress >= 100) {
-        return "Excellent! You completed all your tasks today.";
-    } else if (progress >= 75) {
-        return "Amazing progress! You are getting closer to your dream job.";
-    } else if (progress >= 50) {
-        return "Good effort! Keep practicing every day.";
-    } else {
-        return "Small steps every day lead to big achievements.";
-    }
+        motivationMessage.textContent =
+            motivationQuotes[randomIndex];
+    });
 }
 
-const motivationElement = document.getElementById("motivation-message");
 
-if (motivationElement) {
-    motivationElement.textContent = getMotivationMessage(75);
-}
+/* =====================================================
+   DAY 21 - SIGNUP FORM VALIDATION
+===================================================== */
+
 const signupForm = document.getElementById("signup-form");
+
+const signupMessage = document.getElementById("signup-message");
 
 if (signupForm) {
 
@@ -113,55 +185,73 @@ if (signupForm) {
 
         event.preventDefault();
 
-        const name = document.getElementById("full-name").value.trim();
+        const fullName = document.getElementById("full-name");
 
-        const email = document.getElementById("signup-email").value.trim();
+        const signupEmail = document.getElementById("signup-email");
 
-        const password = document.getElementById("signup-password").value;
+        const signupPassword = document.getElementById("signup-password");
 
-        const confirmPassword =
-            document.getElementById("confirm-password").value;
+        const confirmPassword = document.getElementById("confirm-password");
 
-        const message = document.getElementById("signup-message");
-
-        if (name === "") {
-            message.textContent = "Please enter your full name.";
-            message.style.color = "red";
+        if (
+            !fullName ||
+            !signupEmail ||
+            !signupPassword ||
+            !confirmPassword ||
+            !signupMessage
+        ) {
             return;
         }
 
-        if (email === "") {
-            message.textContent = "Please enter your email.";
-            message.style.color = "red";
-            return;
-        }
+        const nameValue = fullName.value.trim();
 
-        if (password.length < 8) {
-            message.textContent =
+        const emailValue = signupEmail.value.trim();
+
+        const passwordValue = signupPassword.value;
+
+        const confirmPasswordValue = confirmPassword.value;
+
+        if (nameValue === "") {
+
+            signupMessage.textContent =
+                "Please enter your full name.";
+
+        } else if (emailValue === "") {
+
+            signupMessage.textContent =
+                "Please enter your email.";
+
+        } else if (passwordValue.length < 8) {
+
+            signupMessage.textContent =
                 "Password must contain at least 8 characters.";
 
-            message.style.color = "red";
-            return;
+        } else if (passwordValue !== confirmPasswordValue) {
+
+            signupMessage.textContent =
+                "Passwords do not match.";
+
+        } else {
+
+            signupMessage.textContent =
+                "Signup form validated successfully!";
+
+            console.log("Signup validation completed.");
+
+            // This is only a frontend validation demo.
+            // No account is created or password saved.
         }
-
-        if (password !== confirmPassword) {
-            message.textContent = "Passwords do not match.";
-            message.style.color = "red";
-            return;
-        }
-
-        message.textContent =
-            "Signup validation successful! Backend registration is not connected yet.";
-
-        message.style.color = "green";
-
     });
-
 }
 
-// Day 21 - Login Form Validation
+
+/* =====================================================
+   DAY 21 - LOGIN FORM VALIDATION
+===================================================== */
 
 const loginForm = document.getElementById("login-form");
+
+const loginMessage = document.getElementById("login-message");
 
 if (loginForm) {
 
@@ -169,86 +259,121 @@ if (loginForm) {
 
         event.preventDefault();
 
-        const email =
-            document.getElementById("login-email").value.trim();
+        const loginEmail = document.getElementById("login-email");
 
-        const password =
-            document.getElementById("login-password").value;
+        const loginPassword = document.getElementById("login-password");
 
-        const message =
-            document.getElementById("login-message");
-
-        if (email === "") {
-            message.textContent = "Please enter your email.";
-            message.style.color = "red";
+        if (!loginEmail || !loginPassword || !loginMessage) {
             return;
         }
 
-        if (password === "") {
-            message.textContent = "Please enter your password.";
-            message.style.color = "red";
-            return;
+        const emailValue = loginEmail.value.trim();
+
+        const passwordValue = loginPassword.value;
+
+        if (emailValue === "") {
+
+            loginMessage.textContent =
+                "Please enter your email.";
+
+        } else if (passwordValue === "") {
+
+            loginMessage.textContent =
+                "Please enter your password.";
+
+        } else {
+
+            loginMessage.textContent =
+                "Form validated! Real authentication requires a backend.";
+
+            console.log("Login form validation completed.");
         }
-
-        message.textContent =
-            "Login form validated. Real authentication is not connected yet.";
-
-        message.style.color = "green";
-
     });
-
 }
+
+
+/* =====================================================
+   DAY 22 - ARRAYS AND ARRAY METHODS
+===================================================== */
+
 const placementSubjects = [
-    "Java Programming",
+    "Java",
     "Data Structures and Algorithms",
     "SQL and DBMS",
     "Aptitude",
     "Spoken English",
+    "Web Development",
     "Interview Preparation"
 ];
 
-// Get the HTML list element
 const subjectList = document.getElementById("subject-list");
 
-// Display subjects dynamically
 if (subjectList) {
-    for (let subject of placementSubjects) {
+
+    subjectList.innerHTML = "";
+
+    placementSubjects.forEach(function (subject) {
+
         const listItem = document.createElement("li");
 
         listItem.textContent = subject;
 
         subjectList.appendChild(listItem);
-    }
+    });
 }
 
-// Display array information in console
-console.log("Total Placement Subjects:", placementSubjects.length);
+// Array method examples
 
-console.log("First Subject:", placementSubjects[0]);
+const practiceSubjects = ["Java", "DSA", "SQL"];
 
-console.log("Is Java included?",
-    placementSubjects.includes("Java Programming"));
+practiceSubjects.push("Aptitude");
+
+console.log("After push:", practiceSubjects);
+
+practiceSubjects.pop();
+
+console.log("After pop:", practiceSubjects);
+
+console.log(
+    "Contains Java:",
+    practiceSubjects.includes("Java")
+);
+
+
+/* =====================================================
+   DAY 23 - JAVASCRIPT OBJECTS
+===================================================== */
+
 const placementStudent = {
+
     name: "Nandini",
+
     course: "B.Tech CSE",
+
     dailyHours: 5,
+
     goal: "Get placed in a product-based company",
 
-    displayProfile: function() {
-        console.log("Name:", this.name);
+    displayProfile: function () {
+
+        console.log("Student Name:", this.name);
+
         console.log("Course:", this.course);
+
         console.log("Daily Study Hours:", this.dailyHours);
-        console.log("Placement Goal:", this.goal);
+
+        console.log("Career Goal:", this.goal);
     }
 };
 
-// Display details in browser console
 placementStudent.displayProfile();
 
-// Display details on PrepTrack homepage
 const profileName = document.getElementById("profile-name");
+
 const profileCourse = document.getElementById("profile-course");
+
 const profileHours = document.getElementById("profile-hours");
+
 const profileGoal = document.getElementById("profile-goal");
 
 if (profileName) {
@@ -266,29 +391,38 @@ if (profileHours) {
 if (profileGoal) {
     profileGoal.textContent = placementStudent.goal;
 }
-// Day 24 - JavaScript Array Methods
+
+
+/* =====================================================
+   DAY 24 - ADVANCED ARRAY METHODS
+===================================================== */
 
 const prepSubjectStatus = [
+
     {
         name: "Java",
         hours: 2,
         completed: true
     },
+
     {
         name: "DSA",
         hours: 2,
         completed: false
     },
+
     {
         name: "SQL",
         hours: 1,
         completed: true
     },
+
     {
         name: "Aptitude",
         hours: 1,
         completed: false
     },
+
     {
         name: "Spoken English",
         hours: 1,
@@ -296,74 +430,359 @@ const prepSubjectStatus = [
     }
 ];
 
-// Display all subjects
-const statusContainer =
+// forEach()
+
+prepSubjectStatus.forEach(function (subject) {
+
+    console.log(
+        subject.name,
+        "Study Hours:",
+        subject.hours
+    );
+});
+
+// map()
+
+const subjectNames = prepSubjectStatus.map(function (subject) {
+
+    return subject.name;
+});
+
+console.log("Subject Names:", subjectNames);
+
+// filter()
+
+const completedSubjects = prepSubjectStatus.filter(function (subject) {
+
+    return subject.completed === true;
+});
+
+console.log("Completed Subjects:", completedSubjects);
+
+// filter()
+
+const pendingSubjects = prepSubjectStatus.filter(function (subject) {
+
+    return subject.completed === false;
+});
+
+console.log("Pending Subjects:", pendingSubjects);
+
+// find()
+
+const javaSubject = prepSubjectStatus.find(function (subject) {
+
+    return subject.name === "Java";
+});
+
+console.log("Java Subject:", javaSubject);
+
+// some()
+
+const hasPendingSubjects = prepSubjectStatus.some(function (subject) {
+
+    return subject.completed === false;
+});
+
+console.log("Has Pending Subjects:", hasPendingSubjects);
+
+// every()
+
+const allSubjectsCompleted = prepSubjectStatus.every(function (subject) {
+
+    return subject.completed === true;
+});
+
+console.log("All Subjects Completed:", allSubjectsCompleted);
+
+// reduce()
+
+const totalSubjectHours = prepSubjectStatus.reduce(function (total, subject) {
+
+    return total + subject.hours;
+
+}, 0);
+
+console.log("Total Subject Hours:", totalSubjectHours);
+
+// Display completed and pending subjects
+
+const subjectStatusContainer =
     document.getElementById("subject-status-container");
 
-if (statusContainer) {
-    prepSubjectStatus.forEach(subject => {
-        const subjectCard = document.createElement("p");
-
-        subjectCard.textContent =
-            subject.name + " - " +
-            subject.hours + " study hours - " +
-            (subject.completed ? "Completed" : "Pending");
-
-        statusContainer.appendChild(subjectCard);
-    });
-}
-
-// Get completed subjects using filter()
-const completedSubjects = prepSubjectStatus.filter(
-    subject => subject.completed
-);
-
-// Get pending subjects using filter()
-const pendingSubjects = prepSubjectStatus.filter(
-    subject => !subject.completed
-);
-
-// Display completed subjects
-const completedContainer =
+const completedSubjectsElement =
     document.getElementById("completed-subjects");
 
-if (completedContainer) {
-    completedSubjects.forEach(subject => {
-        const item = document.createElement("p");
-        item.textContent = subject.name;
-        completedContainer.appendChild(item);
-    });
-}
-
-// Display pending subjects
-const pendingContainer =
+const pendingSubjectsElement =
     document.getElementById("pending-subjects");
 
-if (pendingContainer) {
-    pendingSubjects.forEach(subject => {
-        const item = document.createElement("p");
-        item.textContent = subject.name;
-        pendingContainer.appendChild(item);
+if (completedSubjectsElement) {
+
+    completedSubjectsElement.innerHTML = "";
+
+    completedSubjects.forEach(function (subject) {
+
+        const listItem = document.createElement("li");
+
+        listItem.textContent = subject.name;
+
+        completedSubjectsElement.appendChild(listItem);
     });
 }
 
-// Find a particular subject
-const javaSubject = prepSubjectStatus.find(
-    subject => subject.name === "Java"
-);
+if (pendingSubjectsElement) {
 
-console.log("Java Details:", javaSubject);
+    pendingSubjectsElement.innerHTML = "";
 
-// Calculate total study hours using reduce()
-const totalSubjectHours = prepSubjectStatus.reduce(
-    (total, subject) => total + subject.hours,
-    0
-);
+    pendingSubjects.forEach(function (subject) {
 
-console.log("Total Subject Study Hours:", totalSubjectHours);
+        const listItem = document.createElement("li");
 
-// Check whether any subject is pending
-console.log(
-    "Any Pending Subjects?",
-    prepSubjectStatus.some(subject => !subject.completed)
-);
+        listItem.textContent = subject.name;
+
+        pendingSubjectsElement.appendChild(listItem);
+    });
+}
+
+if (subjectStatusContainer) {
+
+    subjectStatusContainer.textContent =
+        "Total weekly planned study hours: " + totalSubjectHours;
+}
+
+
+/* =====================================================
+   DAY 25 + DAY 26 - LOCAL STORAGE
+   DATE-BASED DAILY CHECKLIST
+===================================================== */
+
+// Daily preparation tasks
+
+const savedDailyTasks = [
+
+    "Complete Java lesson",
+
+    "Practice 3 DSA problems",
+
+    "Revise SQL concepts",
+
+    "Solve aptitude questions",
+
+    "Practice spoken English"
+];
+
+// Get today's date
+
+const today = new Date();
+
+const year = today.getFullYear();
+
+const month = String(today.getMonth() + 1)
+    .padStart(2, "0");
+
+const day = String(today.getDate())
+    .padStart(2, "0");
+
+// Format date
+
+const formattedDate = `${year}-${month}-${day}`;
+
+// Unique Local Storage key for today's tasks
+
+const dailyStorageKey = `prepTrackTasks-${formattedDate}`;
+
+// Read today's saved checklist
+
+let savedTaskStatus;
+
+try {
+
+    const storedTasks = localStorage.getItem(dailyStorageKey);
+
+    if (storedTasks !== null) {
+
+        savedTaskStatus = JSON.parse(storedTasks);
+
+    } else {
+
+        savedTaskStatus = savedDailyTasks.map(function () {
+
+            return false;
+        });
+    }
+
+    // Validate saved data
+
+    if (
+        !Array.isArray(savedTaskStatus) ||
+        savedTaskStatus.length !== savedDailyTasks.length ||
+        !savedTaskStatus.every(function (task) {
+
+            return typeof task === "boolean";
+        })
+    ) {
+
+        savedTaskStatus = savedDailyTasks.map(function () {
+
+            return false;
+        });
+    }
+
+} catch (error) {
+
+    console.log("Unable to load saved tasks:", error);
+
+    savedTaskStatus = savedDailyTasks.map(function () {
+
+        return false;
+    });
+}
+
+// Checklist HTML element
+
+const checklistContainer =
+    document.getElementById("dynamic-checklist");
+
+// Display checklist only on pages containing it
+
+if (checklistContainer) {
+
+    // Display today's date
+
+    const checklistDate =
+        document.getElementById("checklist-date");
+
+    if (checklistDate) {
+
+        checklistDate.textContent = formattedDate;
+    }
+
+    // Generate checklist
+
+    checklistContainer.innerHTML = "";
+
+    savedDailyTasks.forEach(function (task, index) {
+
+        const label = document.createElement("label");
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.checked = savedTaskStatus[index];
+
+        checkbox.addEventListener("change", function () {
+
+            savedTaskStatus[index] = checkbox.checked;
+
+            try {
+
+                localStorage.setItem(
+                    dailyStorageKey,
+                    JSON.stringify(savedTaskStatus)
+                );
+
+            } catch (error) {
+
+                console.log("Unable to save tasks:", error);
+            }
+
+            updateChecklistProgress();
+        });
+
+        label.appendChild(checkbox);
+
+        label.appendChild(
+            document.createTextNode(" " + task)
+        );
+
+        checklistContainer.appendChild(label);
+
+        checklistContainer.appendChild(
+            document.createElement("br")
+        );
+    });
+
+    // Update checklist progress
+
+    function updateChecklistProgress() {
+
+        const completedTaskCount = savedTaskStatus.filter(
+            function (task) {
+
+                return task === true;
+            }
+        ).length;
+
+        const totalTaskCount = savedDailyTasks.length;
+
+        const progressPercentage =
+            calculateProgress(
+                completedTaskCount,
+                totalTaskCount
+            );
+
+        const completedCountElement =
+            document.getElementById("completed-count");
+
+        const totalCountElement =
+            document.getElementById("total-count");
+
+        const progressMessageElement =
+            document.getElementById("progress-message");
+
+        const checklistProgressElement =
+            document.getElementById("checklist-progress");
+
+        if (completedCountElement) {
+
+            completedCountElement.textContent =
+                completedTaskCount;
+        }
+
+        if (totalCountElement) {
+
+            totalCountElement.textContent =
+                totalTaskCount;
+        }
+
+        if (checklistProgressElement) {
+
+            checklistProgressElement.textContent =
+                `Today's progress: ${completedTaskCount}/${totalTaskCount} tasks completed`;
+        }
+
+        if (progressMessageElement) {
+
+            if (progressPercentage === 100) {
+
+                progressMessageElement.textContent =
+                    "Excellent! You completed all today's tasks!";
+
+            } else if (progressPercentage >= 60) {
+
+                progressMessageElement.textContent =
+                    "Great progress! Keep going!";
+
+            } else if (progressPercentage >= 30) {
+
+                progressMessageElement.textContent =
+                    "Good start! Complete more tasks.";
+
+            } else {
+
+                progressMessageElement.textContent =
+                    "Start completing your tasks today!";
+            }
+        }
+    }
+
+    // Display initial progress
+
+    updateChecklistProgress();
+}
+
+
+/* =====================================================
+   END OF PREPTRACK JAVASCRIPT - DAY 26
+===================================================== */

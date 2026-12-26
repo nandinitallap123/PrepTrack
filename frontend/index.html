@@ -6,26 +6,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PrepTrack | Placement Preparation</title>
+    <title>PrepTrack - Placement Preparation</title>
 
+    <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- ================= HEADER ================= -->
 
     <header class="main-header">
 
         <h1 id="main-title">PrepTrack</h1>
+
         <p class="tagline">
             Your Journey to a Dream Company
         </p>
-        <p class="theme-message">
-    Choose your comfortable study theme!
-        </p>
 
-        <!-- NAVIGATION -->
+        <!-- Navigation Bar -->
 
         <nav class="navbar">
 
@@ -46,115 +45,137 @@
     </header>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- ================= MAIN CONTENT ================= -->
 
     <main>
 
-        <!-- WELCOME SECTION -->
+        <!-- Welcome Section -->
 
         <section class="welcome-section">
 
             <h2>Welcome to PrepTrack!</h2>
 
             <p>
-                Your personal placement preparation platform.
-                Learn Java, practice DSA, improve SQL skills,
-                prepare aptitude, and get ready for interviews.
+                Prepare for your dream company with a structured
+                placement preparation plan.
+            </p>
+
+            <p>
+                Learn Java, practice DSA, improve aptitude,
+                strengthen SQL skills, and build interview confidence.
             </p>
 
             <a href="tracker.html" class="primary-button">
-                Start Your Preparation
+                Start Today's Preparation
             </a>
 
         </section>
+
+
+        <!-- ================= STUDENT PROFILE ================= -->
+
         <section class="student-profile">
-    <h2>My Placement Profile</h2>
 
-    <p>Name: <span id="profile-name"></span></p>
+            <h2>My Placement Profile</h2>
 
-    <p>Course: <span id="profile-course"></span></p>
+            <p>
+                Name:
+                <span id="profile-name"></span>
+            </p>
 
-    <p>Daily Study Hours: <span id="profile-hours"></span></p>
+            <p>
+                Course:
+                <span id="profile-course"></span>
+            </p>
 
-    <p>Placement Goal: <span id="profile-goal"></span></p>
-</section>
+            <p>
+                Daily Study Hours:
+                <span id="profile-hours"></span>
+            </p>
+
+            <p>
+                Placement Goal:
+                <span id="profile-goal"></span>
+            </p>
+
+        </section>
 
 
-        <!-- SUBJECT CARDS -->
+        <!-- ================= SUBJECT CARDS ================= -->
 
-        <section>
+        <section class="subjects-section">
 
-            <h2>What You Will Learn</h2>
+            <h2>Placement Preparation Subjects</h2>
 
             <div class="subject-container">
 
-                <!-- JAVA CARD -->
+                <!-- Java -->
 
                 <div class="subject-card">
 
-                    <h2>Java</h2>
+                    <h3>Java Programming</h3>
 
                     <p>
-                        Learn Java programming from basics to
-                        advanced concepts and interview preparation.
+                        Learn Java fundamentals, OOP concepts,
+                        collections, and interview questions.
                     </p>
 
                     <a href="tracker.html" class="subject-button">
-                        Start Learning
+                        Start Java
                     </a>
 
                 </div>
 
 
-                <!-- DSA CARD -->
+                <!-- DSA -->
 
                 <div class="subject-card">
 
-                    <h2>DSA</h2>
+                    <h3>Data Structures and Algorithms</h3>
 
                     <p>
-                        Practice data structures and algorithms
-                        to improve your problem-solving skills.
+                        Practice arrays, strings, linked lists,
+                        sorting, searching, and coding problems.
                     </p>
 
                     <a href="tracker.html" class="subject-button">
-                        Start Learning
+                        Start DSA
                     </a>
 
                 </div>
 
 
-                <!-- SQL CARD -->
+                <!-- SQL -->
 
                 <div class="subject-card">
 
-                    <h2>SQL & DBMS</h2>
+                    <h3>SQL and DBMS</h3>
 
                     <p>
                         Learn database concepts, SQL queries,
-                        normalization, and database management.
+                        joins, normalization, and interview questions.
                     </p>
 
                     <a href="tracker.html" class="subject-button">
-                        Start Learning
+                        Start SQL
                     </a>
 
                 </div>
 
 
-                <!-- APTITUDE CARD -->
+                <!-- Aptitude -->
 
                 <div class="subject-card">
 
-                    <h2>Aptitude</h2>
+                    <h3>Aptitude</h3>
 
                     <p>
-                        Improve quantitative aptitude,
-                        logical reasoning, and verbal ability.
+                        Practice quantitative aptitude,
+                        logical reasoning, and placement tests.
                     </p>
 
                     <a href="tracker.html" class="subject-button">
-                        Start Learning
+                        Start Aptitude
                     </a>
 
                 </div>
@@ -162,77 +183,75 @@
             </div>
 
         </section>
-<section class="subject-status-section">
-    <h2>Subject Preparation Status</h2>
-
-    <div id="subject-status-container"></div>
-
-    <h3>Completed Subjects</h3>
-    <div id="completed-subjects"></div>
-
-    <h3>Pending Subjects</h3>
-    <div id="pending-subjects"></div>
-</section>
 
 
-        <!-- DAILY TASKS -->
+        <!-- ================= PLACEMENT SUBJECT LIST ================= -->
 
-        <section>
+        <section class="subject-list-section">
 
-            <h2>Today's Study Checklist</h2>
+            <h2>My Placement Subjects</h2>
 
-            <p>
-                Complete your daily preparation activities.
-            </p>
-
-            <form>
-
-                <label>
-                    <input type="checkbox">
-                    Java Programming Practice
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    DSA Problem Solving
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    SQL and DBMS Learning
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Aptitude Practice
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    English Speaking Practice
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Interview Preparation
-                </label>
-                <p id="checklist-progress">0 tasks completed</p>
-
-            </form>
+            <ul id="subject-list"></ul>
 
         </section>
-        <section class="subject-list-section">
-    <h2>My Placement Subjects</h2>
 
-    <ul id="subject-list"></ul>
+
+        <!-- ================= DAILY CHECKLIST ================= -->
+
+       
+<section id="daily-checklist">
+
+    <h2>Daily Preparation Checklist</h2>
+
+    <p>
+        Date:
+        <span id="checklist-date"></span>
+    </p>
+
+    <div id="dynamic-checklist"></div>
+
+    <p id="checklist-progress"></p>
+
+    <p>
+        Completed Tasks:
+        <span id="completed-count">0</span>
+        /
+        <span id="total-count">5</span>
+    </p>
+
+    <p id="progress-message">
+        Start completing your tasks!
+    </p>
+
 </section>
 
 
-        <!-- WEEKLY SCHEDULE -->
 
-        <section>
+        <!-- ================= DAILY PROGRESS ================= -->
 
-            <h2>Weekly Study Schedule</h2>
+        <section class="progress-section">
+
+            <h2>Daily Task Progress</h2>
+
+            <p>
+                Tasks Completed:
+                <span id="completed-count">0</span>
+                /
+                <span id="total-count">5</span>
+            </p>
+
+            <p id="progress-message">
+                Start completing your tasks!
+            </p>
+
+        </section>
+
+
+        <!-- ================= WEEKLY STUDY SCHEDULE ================= -->
+
+        <section class="weekly-schedule">
+
+            <h2>My Weekly Study Schedule</h2>
 
             <table>
 
@@ -241,7 +260,7 @@
                     <tr>
                         <th>Day</th>
                         <th>Subject</th>
-                        <th>Activity</th>
+                        <th>Study Hours</th>
                     </tr>
 
                 </thead>
@@ -251,43 +270,43 @@
                     <tr>
                         <td>Monday</td>
                         <td>Java</td>
-                        <td>Learn concepts and practice coding</td>
+                        <td>2 Hours</td>
                     </tr>
 
                     <tr>
                         <td>Tuesday</td>
                         <td>DSA</td>
-                        <td>Arrays and problem solving</td>
+                        <td>2 Hours</td>
                     </tr>
 
                     <tr>
                         <td>Wednesday</td>
-                        <td>SQL & DBMS</td>
-                        <td>Learn queries and database concepts</td>
+                        <td>SQL and DBMS</td>
+                        <td>1 Hour</td>
                     </tr>
 
                     <tr>
                         <td>Thursday</td>
                         <td>Aptitude</td>
-                        <td>Practice quantitative questions</td>
+                        <td>1 Hour</td>
                     </tr>
 
                     <tr>
                         <td>Friday</td>
-                        <td>Java & DSA</td>
-                        <td>Coding practice</td>
+                        <td>Java and DSA</td>
+                        <td>2 Hours</td>
                     </tr>
 
                     <tr>
                         <td>Saturday</td>
                         <td>Interview Preparation</td>
-                        <td>Technical and HR questions</td>
+                        <td>2 Hours</td>
                     </tr>
 
                     <tr>
                         <td>Sunday</td>
-                        <td>Revision</td>
-                        <td>Revise concepts and take mock tests</td>
+                        <td>Revision and Mock Test</td>
+                        <td>2 Hours</td>
                     </tr>
 
                 </tbody>
@@ -297,70 +316,35 @@
         </section>
 
 
-        <!-- PROGRESS SECTION -->
+        <!-- ================= SUBJECT STATUS ================= -->
 
-        <section>
+        <section class="subject-status-section">
 
-            <h2>Preparation Progress</h2>
+            <h2>Subject Preparation Status</h2>
 
-            <p>
-                Track your learning progress across subjects.
-            </p>
+            <div id="subject-status-container"></div>
 
-            <table>
+            <h3>Completed Subjects</h3>
 
-                <thead>
+            <div id="completed-subjects"></div>
 
-                    <tr>
-                        <th>Subject</th>
-                        <th>Completed Tasks</th>
-                        <th>Progress</th>
-                    </tr>
+            <h3>Pending Subjects</h3>
 
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>Java</td>
-                        <td>0</td>
-                        <td>0%</td>
-                    </tr>
-
-                    <tr>
-                        <td>DSA</td>
-                        <td>0</td>
-                        <td>0%</td>
-                    </tr>
-
-                    <tr>
-                        <td>SQL & DBMS</td>
-                        <td>0</td>
-                        <td>0%</td>
-                    </tr>
-
-                    <tr>
-                        <td>Aptitude</td>
-                        <td>0</td>
-                        <td>0%</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
+            <div id="pending-subjects"></div>
 
         </section>
 
 
-        <!-- INTERVIEW PREPARATION -->
+        <!-- ================= INTERVIEW PREPARATION ================= -->
 
-        <section>
+        <section class="interview-section">
 
-            <h2>Prepare for Your Interviews</h2>
+            <h2>Interview Preparation</h2>
 
             <p>
-                Practice technical questions, HR questions,
-                self-introduction, and company-specific preparation.
+                Prepare for technical interviews,
+                HR questions, self-introduction,
+                and company-specific interview rounds.
             </p>
 
             <a href="interview.html" class="primary-button">
@@ -370,46 +354,53 @@
         </section>
 
 
-        <!-- MOTIVATION SECTION -->
+        <!-- ================= DAILY MOTIVATION ================= -->
 
         <section class="motivation-section">
 
-            <h2>Stay Consistent!</h2>
+            <h2>Daily Motivation</h2>
 
-            <p>
-                Small progress every day leads to big success.
+            <p id="motivation-message">
+                Small steps every day lead to big achievements.
             </p>
 
-            <p>
-                Your dream company is waiting.
-                Keep learning, keep practicing, and never give up!
-            </p>
+            <button
+                id="motivation-button"
+                class="primary-button">
+
+                Get Motivation
+
+            </button>
 
         </section>
+
 
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- ================= HELP BUTTON ================= -->
+
+    <button class="help-button">
+        Help
+    </button>
+
+
+    <!-- ================= FOOTER ================= -->
 
     <footer>
 
         <p>
-            &copy; 2026 PrepTrack.
-            All Rights Reserved.
+            PrepTrack | Stay Consistent. Get Placed.
         </p>
 
         <p>
-            Your Personal Placement Preparation Tracker
+            &copy; 2026 PrepTrack. All Rights Reserved.
         </p>
 
-        <a href="index.html">Home</a>
-
-        <a href="interview.html">Interview Preparation</a>
-
     </footer>
-<button class="help-button">Help</button>
-<script src="script.js"></script>
+
+    <script src="script.js"></script>
+
 </body>
 
 </html>
