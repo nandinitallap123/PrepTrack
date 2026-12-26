@@ -1,83 +1,42 @@
+/* RESET AND BOX MODEL */
 
-/* General page styling */
-
-body {
-    background-color: #f4f7fb;
-    font-family: Arial, sans-serif;
-    color: #333333;
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-/* Main heading */
+/* GENERAL BODY */
 
-h1 {
-    color: #ffffff;
-    font-size: 36px;
-    text-align: center;
-}
-
-/* Section headings */
-
-h2 {
-    color: #1e40af;
-    font-size: 26px;
-}
-
-/* Paragraphs */
-
-p {
-    font-size: 16px;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7fb;
+    color: #333333;
     line-height: 1.6;
 }
 
-/* Header */
+/* HEADINGS */
 
-header {
-    background-color: #1e40af;
-    padding: 20px;
-    text-align: center;
+h1 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
 }
 
-/* Navigation links */
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
+h2 {
+    color: #1e40af;
+    margin-bottom: 12px;
 }
 
-/* Navigation hover effect */
-
-nav a:hover {
-    color: #facc15;
+h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
 }
 
-/* Main content */
-
-main {
-    padding: 25px;
+p {
+    margin-bottom: 15px;
 }
 
-/* Sections */
-
-section {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-/* Footer */
-
-footer {
-    background-color: #1e40af;
-    color: white;
-    text-align: center;
-    padding: 15px;
-}
-
-/* DAY 7 - HEADER STYLING */
+/* MAIN HEADER */
 
 .main-header {
     background-color: #1e3a8a;
@@ -87,13 +46,14 @@ footer {
 }
 
 #main-title {
+    color: white;
     font-size: 36px;
     margin-bottom: 10px;
 }
 
 .tagline {
-    font-size: 18px;
     color: #dbeafe;
+    font-size: 18px;
 }
 
 /* NAVIGATION BAR */
@@ -105,39 +65,76 @@ footer {
 .navbar a {
     color: white;
     text-decoration: none;
-    margin: 10px;
-    padding: 10px;
+    margin: 8px;
+    padding: 10px 15px;
     display: inline-block;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
 }
 
 .navbar a:hover {
     background-color: #3b82f6;
-    border-radius: 5px;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 /* WELCOME SECTION */
 
 .welcome-section {
     text-align: center;
-    padding: 30px;
+    padding: 35px 25px;
     background-color: #eff6ff;
-    margin: 20px;
-    border-radius: 10px;
+    margin: 25px 0;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
 }
 
-/* PRIMARY BUTTON */
+.welcome-section h2 {
+    color: #1e3a8a;
+    font-size: 28px;
+}
+
+.welcome-section p {
+    font-size: 17px;
+}
+
+/* BUTTONS */
 
 .primary-button {
     background-color: #2563eb;
     color: white;
-    padding: 12px 20px;
+    padding: 12px 22px;
     text-decoration: none;
     border-radius: 6px;
     display: inline-block;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 .primary-button:hover {
     background-color: #1e40af;
+}
+
+.subject-button {
+    display: inline-block;
+    background-color: #059669;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.subject-button:hover {
+    background-color: #047857;
 }
 
 /* SUBJECT CARD CONTAINER */
@@ -146,41 +143,277 @@ footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    padding: 20px;
+    gap: 25px;
+    padding: 25px 10px;
 }
 
 /* SUBJECT CARDS */
 
 .subject-card {
     background-color: white;
-    width: 220px;
-    padding: 20px;
+    width: 250px;
+    min-height: 230px;
+    padding: 25px;
+    margin: 5px;
     border: 1px solid #d1d5db;
-    border-radius: 10px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
-
-/* CARD HOVER EFFECT */
 
 .subject-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
-/* SUBJECT BUTTON */
+.subject-card h2 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
 
-.subject-button {
-    display: inline-block;
-    background-color: #059669;
+.subject-card p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 10px;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+th,
+td {
+    border: 1px solid #d1d5db;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #1e3a8a;
     color: white;
-    padding: 10px 15px;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 10px;
 }
 
-.subject-button:hover {
-    background-color: #047857;
+tr:nth-child(even) {
+    background-color: #eff6ff;
+}
+
+tr:hover {
+    background-color: #dbeafe;
+}
+
+/* FORMS */
+
+form {
+    max-width: 500px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* CHECKBOXES */
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+input[type="radio"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+/* FORM BUTTONS */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+/* MOTIVATION SECTION */
+
+.motivation-section {
+    text-align: center;
+    background-color: #dbeafe;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: #bfdbfe;
+    text-decoration: none;
+    margin: 8px;
+}
+
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* LINKS */
+
+a {
+    transition: color 0.3s ease;
+}
+
+/* DAY 8 - RESPONSIVE DESIGN */
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    main {
+        padding: 15px;
+    }
+
+    .subject-container {
+        gap: 15px;
+    }
+
+    .subject-card {
+        width: 220px;
+    }
+
+    .navbar a {
+        margin: 5px;
+        padding: 8px 10px;
+    }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 600px) {
+
+    .main-header {
+        padding: 15px;
+    }
+
+    #main-title {
+        font-size: 28px;
+    }
+
+    .tagline {
+        font-size: 15px;
+    }
+
+    .navbar a {
+        display: block;
+        margin: 5px auto;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .welcome-section {
+        padding: 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 23px;
+    }
+
+    .subject-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .subject-card {
+        width: 100%;
+        max-width: 350px;
+        margin: 5px 0;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    footer {
+        padding: 20px 10px;
+    }
 }
