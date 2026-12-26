@@ -1,66 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PrepTrack Login</title>
+    <title>Login | PrepTrack</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
+    <!-- Header -->
+    <header class="main-header">
+        <h1 id="main-title">PrepTrack</h1>
+        <p class="tagline">Your Journey to a Dream Company</p>
 
-        <h1>PrepTrack</h1>
-
-        <p>Welcome Back!</p>
-
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="tracker.html">Daily Tracker</a>
+            <a href="weekly-planner.html">Weekly Planner</a>
+            <a href="interview.html">Interview Preparation</a>
+        </nav>
     </header>
 
+    <!-- Login Form -->
     <main>
+        <section class="form-container">
 
-        <section>
-
-            <h2>Login to Your Account</h2>
+            <h2>Welcome Back!</h2>
+            <p>Login to continue your placement preparation.</p>
 
             <form action="#" method="post">
 
-                <div>
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-                    <label for="email">Email Address:</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <label for="password">Password:</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        minlength="8"
-                        required
-                    >
-
-                </div>
-
-                <br>
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
 
                 <button type="submit">Login</button>
 
@@ -76,15 +65,12 @@
             </p>
 
         </section>
-
     </main>
 
+    <!-- Footer -->
     <footer>
-
-        <p>PrepTrack © 2026</p>
-
+        <p>&copy; 2026 PrepTrack | Placement Preparation Website</p>
     </footer>
 
 </body>
-
 </html>

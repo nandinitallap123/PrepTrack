@@ -1,200 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PrepTrack Signup</title>
+    <title>Sign Up | PrepTrack</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
+    <!-- Header -->
+    <header class="main-header">
+        <h1 id="main-title">PrepTrack</h1>
+        <p class="tagline">Your Journey to a Dream Company</p>
 
-        <h1>PrepTrack</h1>
-
-        <p>Create Your Account</p>
-
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="tracker.html">Daily Tracker</a>
+            <a href="weekly-planner.html">Weekly Planner</a>
+            <a href="interview.html">Interview Preparation</a>
+        </nav>
     </header>
 
+    <!-- Signup Form -->
     <main>
+        <section class="form-container">
 
-        <section>
-
-            <h2>Student Registration</h2>
+            <h2>Create Your Account</h2>
+            <p>Start your journey towards your dream company!</p>
 
             <form action="#" method="post">
 
-                <div>
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    placeholder="Enter your full name"
+                    required
+                >
 
-                    <label for="fullname">Full Name:</label>
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-                    <input
-                        type="text"
-                        id="fullname"
-                        name="fullname"
-                        placeholder="Enter your full name"
-                        required
-                    >
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required
+                >
 
-                </div>
-
-                <br>
-
-                <div>
-
-                    <label for="email">Email:</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <label for="password">Password:</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        minlength="8"
-                        placeholder="Create password"
-                        required
-                    >
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <label for="confirm-password">Confirm Password:</label>
-
-                    <input
-                        type="password"
-                        id="confirm-password"
-                        name="confirm-password"
-                        minlength="8"
-                        placeholder="Confirm password"
-                        required
-                    >
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <label for="college">College Name:</label>
-
-                    <input
-                        type="text"
-                        id="college"
-                        name="college"
-                        placeholder="Enter college name"
-                        required
-                    >
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <label for="branch">Branch:</label>
-
-                    <select id="branch" name="branch" required>
-
-                        <option value="">Select Branch</option>
-
-                        <option value="cse">CSE</option>
-
-                        <option value="ece">ECE</option>
-
-                        <option value="eee">EEE</option>
-
-                        <option value="it">IT</option>
-
-                        <option value="other">Other</option>
-
-                    </select>
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <label for="graduation">Graduation Year:</label>
-
-                    <input
-                        type="number"
-                        id="graduation"
-                        name="graduation"
-                        min="2020"
-                        max="2035"
-                        required
-                    >
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <p>Preparation Mode:</p>
-
-                    <input
-                        type="radio"
-                        id="campus"
-                        name="preparation"
-                        value="campus"
-                        required
-                    >
-
-                    <label for="campus">Campus Placements</label>
-
-                    <input
-                        type="radio"
-                        id="offcampus"
-                        name="preparation"
-                        value="offcampus"
-                    >
-
-                    <label for="offcampus">Off-Campus Placements</label>
-
-                </div>
-
-                <br>
-
-                <div>
-
-                    <input
-                        type="checkbox"
-                        id="terms"
-                        name="terms"
-                        required
-                    >
-
-                    <label for="terms">
-                        I agree to the terms and conditions.
-                    </label>
-
-                </div>
-
-                <br>
+                <label for="confirm-password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    name="confirm-password"
+                    placeholder="Confirm your password"
+                    minlength="8"
+                    required
+                >
 
                 <button type="submit">Create Account</button>
 
@@ -202,7 +77,7 @@
 
             <p>
                 Already have an account?
-                <a href="login.html">Login</a>
+                <a href="login.html">Login Here</a>
             </p>
 
             <p>
@@ -210,15 +85,12 @@
             </p>
 
         </section>
-
     </main>
 
+    <!-- Footer -->
     <footer>
-
-        <p>PrepTrack © 2026</p>
-
+        <p>&copy; 2026 PrepTrack | Placement Preparation Website</p>
     </footer>
 
 </body>
-
 </html>

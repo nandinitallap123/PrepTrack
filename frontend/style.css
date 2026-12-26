@@ -704,3 +704,76 @@ body.dark-mode {
         font-size: 12px;
     }
 }
+.form-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 15px;
+    box-sizing: border-box;
+}
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+.form-container input::placeholder,
+.form-container textarea::placeholder {
+    color: var(--muted-text);
+    opacity: 1;
+}
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.form-container button:hover {
+    background-color: var(--primary-color);
+    transform: scale(1.02);
+}
+@media (max-width: 600px) {
+    .form-container {
+        width: 100%;
+        max-width: none;
+        margin: 20px auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container textarea {
+        font-size: 16px;
+    }
+}
