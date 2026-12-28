@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepTrack JSON Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        pre {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dcfce7;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>PrepTrack JSON Demo</h1>
+
+    <p>Enter a task and simulate sending it to a backend.</p>
+
+    <label>Subject</label>
+
+    <select id="subject">
+        <option value="Java">Java</option>
+        <option value="DSA">DSA</option>
+        <option value="SQL">SQL</option>
+        <option value="Aptitude">Aptitude</option>
+    </select>
+
+    <label>Task</label>
+
+    <input
+        type="text"
+        id="task"
+        placeholder="Enter your preparation task"
+    >
+
+    <button onclick="sendTask()">Send Task</button>
+
+    <h2>Request JSON</h2>
+
+    <pre id="request-data">No request yet.</pre>
+
+    <h2>Response JSON</h2>
+
+    <pre id="response-data">No response yet.</pre>
+
+    <div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+    function sendTask() {
+
+        const subject = document.getElementById("subject").value;
+
+        const taskName = document.getElementById("task").value.trim();
+
+        if (taskName === "") {
+            alert("Please enter a task.");
+            return;
+        }
+
+        // Create a JavaScript object
+        const task = {
+            subject: subject,
+            task: taskName,
+            completed: false
+        };
+
+        // Convert object into JSON string
+        const requestJSON = JSON.stringify(task, null, 2);
+
+        // Display request JSON
+        document.getElementById("request-data").textContent =
+            requestJSON;
+
+        // Simulate backend receiving and processing the request
+        const receivedTask = JSON.parse(requestJSON);
+
+        // Simulate backend response
+        const response = {
+            id: 101,
+            subject: receivedTask.subject,
+            task: receivedTask.task,
+            completed: receivedTask.completed,
+            message: "Task created successfully"
+        };
+
+        // Convert response object into JSON string
+        const responseJSON = JSON.stringify(response, null, 2);
+
+        // Display response JSON
+        document.getElementById("response-data").textContent =
+            responseJSON;
+
+        // Display result message
+        document.getElementById("result").textContent =
+            response.message;
+    }
+
+</script>
+
+</body>
+</html>
