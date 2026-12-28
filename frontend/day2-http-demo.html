@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepTrack HTTP Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .task {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e0f2fe;
+            border-radius: 8px;
+        }
+
+        pre {
+            background: #f8fafc;
+            padding: 15px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>PrepTrack HTTP Demo</h1>
+
+        <p>Click the button to simulate an API request.</p>
+
+        <button onclick="getTasks()">GET Tasks</button>
+
+        <h2>Server Response</h2>
+
+        <pre id="response">No request made yet.</pre>
+
+        <h2>Tasks</h2>
+
+        <div id="task-container"></div>
+
+    </div>
+
+    <script>
+        // Simulated backend data
+        const serverTasks = [
+            {
+                id: 1,
+                subject: "Java",
+                task: "Practice Spring Boot basics",
+                completed: true
+            },
+            {
+                id: 2,
+                subject: "DSA",
+                task: "Solve array problems",
+                completed: true
+            },
+            {
+                id: 3,
+                subject: "SQL",
+                task: "Practice JOIN queries",
+                completed: false
+            }
+        ];
+
+        // Simulate a GET request
+        function getTasks() {
+
+            // Simulate server response data
+            const responseData = serverTasks;
+
+            // Display JSON response
+            document.getElementById("response").textContent =
+                JSON.stringify(responseData, null, 2);
+
+            // Display tasks on the page
+            const taskContainer =
+                document.getElementById("task-container");
+
+            taskContainer.innerHTML = "";
+
+            responseData.forEach(function(task) {
+
+                const taskDiv = document.createElement("div");
+
+                taskDiv.className = "task";
+
+                taskDiv.innerHTML = `
+                    <h3>${task.subject}</h3>
+                    <p>${task.task}</p>
+                    <p>Completed: ${task.completed}</p>
+                `;
+
+                taskContainer.appendChild(taskDiv);
+
+            });
+
+        }
+    </script>
+
+</body>
+</html>
