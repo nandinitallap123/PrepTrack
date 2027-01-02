@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:8080/api/tasks
+description: ""
+url: http://localhost:8080/api/tasks
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"subject\": \"Java\",\r
+
+    \  \"task\": \"Practice inheritance\",\r
+
+    \  \"completed\": false\r
+
+    }"
+order: 1000
